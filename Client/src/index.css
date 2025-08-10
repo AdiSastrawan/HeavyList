@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@theme {
+  --color-background: #0C0C0C;
+  --color-main: #0F0F0F;
+  --color-tahiti: #3ab7bf;
+  --color-variant: #0058FF;
+}
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  background-color: #0C0C0C;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@keyframes neonBG {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.bg-neon-gradient {
+  background: linear-gradient(270deg, #ff00cc, #3333ff, #00ffff, #39ff14);
+  background-size: 800% 800%;
+  animation: neonBG 10s ease infinite;
+}
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+
+button:hover {
+  border-color: #646cff;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+@keyframes neonWave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.neon-bg {
+  background: linear-gradient(270deg, #00f0ff, #ff00f7, #00ff88);
+  background-size: 600% 600%;
+  animation: neonWave 10s ease infinite;
+}
+
