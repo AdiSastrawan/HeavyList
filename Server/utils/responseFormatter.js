@@ -17,15 +17,18 @@ export function formatSearchSpotify(response) {
   }
 }
 
-export function formatArtist(lastFmData, spotifyData) {
+export function formatArtist(lastFmData, spotifyData, generateAI) {
   const lastfmGenres = lastFmData.artist.tags.tag.map(t => t.name.toLowerCase());
   const spotifyGenres = spotifyData.genres.map(t => t.toLowerCase());
-  const mergeGenres = [...lastfmGenres, ...spotifyGenres]
+  const mergeGenres = [...new Set([...lastfmGenres, ...spotifyGenres])]
   const artist = {
     spotifyId: spotifyData.id,
     artistName: lastFmData.artist.name,
+    images: spotifyData.images,
     genres: mergeGenres,
-    description: lastFmData.artist.bio.content
+    description: lastFmData.artist.bio.content,
+    summary: lastFmData.artist.bio.summary,
+    content: generateAI
   }
   return artist;
 }

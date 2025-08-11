@@ -39,28 +39,27 @@ async function searchSpotifyArtist(query, headers) {
     const response = await axios.get(process.env.spotifyurl + "search", { headers, params });
     return response.data;
   } catch (e) {
-    // console.log(e);
     throw new Error(e);
   }
 }
 async function getSpotifyIdByArtist(query, headers) {
   try {
     const response = await searchSpotifyArtist(query, headers);
-    const result = response.data.artists.items.find(i => i.name.toLowerCase() === query.toLowerCase());
+    const result = response.artists.items.find(i => i.name.toLowerCase() === query.toLowerCase());
     return result.id;
   } catch (error) {
-    console.log(e)
-    return { error: e };
+    console.log(error)
+    return { error: error };
   }
 }
 async function getArtist(query) {
   try {
     const token = await getToken();
     const artistId = await getSpotifyIdByArtist(query, createHeader(token));
-    const response = await axios.get(`${process.env.spotifyurl}artists/${artistId}`, { headers });
-    console.log(response.data.genres);
+    const response = await axios.get(`${process.env.spotifyurl}artists/${artistId}`, { headers: createHeader(token) });
     return response.data;
   } catch (e) {
+    console.log(e);
     return { error: e };
   }
 }
