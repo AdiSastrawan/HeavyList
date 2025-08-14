@@ -11,9 +11,8 @@ export function formatSearch(response) {
   return result;
 }
 export function formatSearchSpotify(response) {
-  const artistArray = response.artists.items;
   return {
-    artists: artistArray
+    artists: response
   }
 }
 

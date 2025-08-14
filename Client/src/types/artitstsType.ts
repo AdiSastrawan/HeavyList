@@ -2,6 +2,7 @@ export interface Artists{
   name:string,
   mbid:string,
   url:string,
+  preview:string,
   images: ArtistImage[]
 }
 export interface Artist{

@@ -2,6 +2,7 @@ import dotenv from "dotenv";
 import axios from "axios";
 import { formatSearchSpotify } from "../utils/responseFormatter.js";
 import { getGenres } from "../utils/readGenres.js";
+import { getPreview } from "../service/previewscrapper.js";
 dotenv.config();
 async function getToken() {
   const client_id = process.env.clientId;
@@ -52,6 +53,15 @@ async function getSpotifyIdByArtist(query, headers) {
     return { error: error };
   }
 }
+async function getTopArtistTrack(query, headers) {
+  try {
+    const response = await axios.get(process.env.spotifyurl + `artists/${query}/top-tracks`, { headers });
+    return response.data;
+  } catch (error) {
+    console.log(error);
+    throw new Error(error);
+  }
+}
 async function getArtist(query) {
   try {
     const token = await getToken();
@@ -68,11 +78,24 @@ async function spotifySearchBand(query) {
   try {
     const token = await getToken();
     const response = await searchSpotifyArtist(query, createHeader(token));
-    const formatedResponse = formatSearchSpotify(response);
+    const result = await Promise.all(response.artists.items.map(async (artist) => {
+      const topTrack = await getTopArtistTrack(artist.id, createHeader(token));
+      const preview = await getPreview(topTrack?.tracks[0]?.id);
+      return {
+        id: artist.id,
+        genres: artist.genres,
+        name: artist.name,
+        images: artist.images,
+        preview
+      }
+    }));
+    const formatedResponse = formatSearchSpotify(result);
     const allGenres = Object.values(getGenres()).flat();
+
     const filteredArtists = formatedResponse.artists.filter((artist) => {
-      return artist.genres.some((tag) => allGenres.some(genre => genre.toLowerCase() === tag.toLowerCase()));
+      return artist.genres.some((tag) => allGenres.some(genre => tag.toLowerCase().includes(genre.toLowerCase())));
     })
+    // const filteredArtists = formatedResponse.artists;
     return filteredArtists;
   } catch (error) {
     console.log(error);
