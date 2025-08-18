@@ -17,5 +17,17 @@ export const SkeletonLoader = ()=>{
 }
 
 export const CardLoader = ()=>{
-  
+  return (  
+  <div 
+  className={`bg-main 
+    text-white rounded-4xl  overflow-hidden w-80 transform min-h-72 `}>  
+      <div className="w-full h-48 bg-gray-800 animate-pulse"></div>
+    <div className="p-5">
+      <h3 className="text-xl font-bold mb-2 h-3 w-32 rounded-3xl animate-pulse bg-gray-800"></h3>
+    </div>
+    <div className={`w-full scale-y-0 group-hover:scale-y-100 group-hover:max-h-40 group-hover:duration-500 duration-450 group-hover:p-5 px-5 transition-all`}>
+      <button  
+      className="border-variant border px-2 py-1 rounded-xl"></button>
+    </div>
+  </div>)
 }
