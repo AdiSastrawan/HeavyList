@@ -1,0 +1,31 @@
+{
+  "metal": [
+    "heavy metal", "thrash metal", "speed metal", "power metal", "glam metal", "black metal", "atmospheric black metal",
+    "raw black metal", "depressive suicidal black metal", "symphonic black metal", "blackgaze", "war metal",
+    "unblack metal", "death metal", "old school death metal", "melodic death metal", "technical death metal",
+    "brutal death metal", "slam death metal", "blackened death metal", "progressive death metal", "doom metal",
+    "funeral doom", "death doom", "traditional doom", "epic doom", "stoner metal", "sludge metal", "drone metal",
+    "groove metal", "industrial metal", "avant-garde metal", "post-metal", "folk metal", "viking metal", "pagan metal",
+    "oriental metal", "pirate metal", "celtic metal", "symphonic metal", "neoclassical metal", "gothic metal",
+    "nu metal", "metalcore", "melodic metalcore", "technical metalcore", "mathcore", "deathcore", "blackened core",
+    "grindcore", "goregrind", "pornogrind", "cybergrind", "noisegrind", "crossover thrash", "djenty metal",
+    "latin metal", "christian metal", "occult metal", "witch house metal", "instrumental metal", "retro metal",
+    "proto-metal", "NWOBHM", "US power metal", "Teutonic thrash"
+  ],
+  "rock": [
+    "classic rock", "hard rock", "soft rock", "folk rock", "psychedelic rock", "acid rock", "progressive rock",
+    "art rock", "math rock", "krautrock", "space rock", "experimental rock", "indie rock", "garage rock",
+    "surf rock", "punk rock", "proto-punk", "post-punk", "pop punk", "new wave", "no wave", "noise rock",
+    "alternative rock", "grunge", "shoegaze", "dream pop", "gothic rock", "industrial rock", "emo rock",
+    "emo revival", "jangle pop", "britpop", "baroque pop", "glam rock", "southern rock", "heartland rock",
+    "arena rock", "blues rock", "boogie rock", "country rock", "latin rock", "instrumental rock", "jam rock",
+    "stoner rock", "post-rock", "minimal rock", "psych-folk", "freak folk", "chamber rock", "third wave emo","rock"
+  ],
+  "hardcore": [
+    "hardcore punk", "youth crew", "melodic hardcore", "beatdown hardcore", "metallic hardcore",
+    "chaotic hardcore", "mathcore", "post-hardcore", "screamo", "emoviolence", "powerviolence", "crust punk",
+    "anarcho-punk", "neo-crust", "d-beat", "grindcore", "noise hardcore", "blackened hardcore", "crossover hardcore",
+    "hardcore techno", "gabber", "digital hardcore", "breakcore", "fastcore", "straight edge", "vegan straight edge",
+    "revolution summer", "emotive hardcore", "queercore", "edge metal", "thrashcore", "skate punk", "oi!", "street punk"
+  ]
+}
