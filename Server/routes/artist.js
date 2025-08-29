@@ -18,8 +18,7 @@ route.get("/search", async (req, res) => {
 route.get("/:name/detail", async (req, res) => {
   const resultLastFm = await artistDetail(req.params.name);
   const resultSpotify = await getArtist(req.params.name);
-  const generateAI = await generateDesc(req.params.name);
-  const formattedResult = formatArtist(resultLastFm, resultSpotify, generateAI);
+  const formattedResult = formatArtist(resultLastFm, resultSpotify);
   return res.send(formattedResult);
 })
 export default route;

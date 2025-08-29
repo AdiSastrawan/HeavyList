@@ -7,11 +7,12 @@ import { FaSearch } from "react-icons/fa";
 type SearchArtistBarProps = {
   currentMode: string;
   onClick: (value:string) => void;
-  onChange?: (value:string) => void | null; 
+  onChange?: (value:string) => void | null;
+  input: string,
+  setInput: React.Dispatch<React.SetStateAction<string>>
 };
 
-export default function SearchArtistBar({currentMode,onClick,onChange}:SearchArtistBarProps){
-  const [input, setInput] = useState<string>("");
+export default function SearchArtistBar({currentMode,onClick,onChange,input,setInput}:SearchArtistBarProps){
   const [dropMode,setDropMode] = useState<boolean>(false);
   const navigate = useNavigate();
   const filterValues = Object.values(Filter).filter(v => typeof v === "number");

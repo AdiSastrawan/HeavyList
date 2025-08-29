@@ -1,7 +1,9 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, useParams } from "react-router-dom";
 import Home from "./pages/Home"
 import SearchArtist from "./pages/SearchArtist";
 import SearchGenres from "./pages/SearchGenres";
+import ArtistDetail from "./pages/ArtistDetail";
+import { detailArtist } from "./services/artist";
 const router = createBrowserRouter(
   [
     {
@@ -18,6 +20,13 @@ const router = createBrowserRouter(
           Component:SearchGenres
         }
       ]
+    },
+    {
+      path:"/artist/:artist",
+      loader: async ({params}) => {
+      return { response: await detailArtist(params.artist||"") };
+      },
+      Component:ArtistDetail
     }
   ]
 )

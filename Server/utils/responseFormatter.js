@@ -16,7 +16,7 @@ export function formatSearchSpotify(response) {
   }
 }
 
-export function formatArtist(lastFmData, spotifyData, generateAI) {
+export function formatArtist(lastFmData, spotifyData) {
   const lastfmGenres = lastFmData.artist.tags.tag.map(t => t.name.toLowerCase());
   const spotifyGenres = spotifyData.genres.map(t => t.toLowerCase());
   const mergeGenres = [...new Set([...lastfmGenres, ...spotifyGenres])]
@@ -25,9 +25,17 @@ export function formatArtist(lastFmData, spotifyData, generateAI) {
     artistName: lastFmData.artist.name,
     images: spotifyData.images,
     genres: mergeGenres,
-    description: lastFmData.artist.bio.content,
-    summary: lastFmData.artist.bio.summary,
-    content: generateAI
+    description: cleaningLastFmContent(lastFmData.artist.bio.content),
+    summary: cleaningLastFmContent(lastFmData.artist.bio.summary),
+    content: ""
   }
   return artist;
+}
+
+const cleaningLastFmContent = (text) => {
+  text = text.replace(/<a[^>]*>.*?<\/a>/gi, "");
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  sentences.pop();
+  const result = sentences.join(" ");
+  return result
 }

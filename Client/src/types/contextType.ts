@@ -1,4 +1,3 @@
-import type { NavigateFunction } from "react-router-dom"
 import type { Artists } from "./artitstsType"
 import type { Filter } from "./filterEnum"
 

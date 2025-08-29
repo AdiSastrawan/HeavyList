@@ -33,9 +33,9 @@ async function searchSpotifyArtist(query, headers) {
   try {
     const params =
     {
-      q: `artist:${query}`,
+      q: `${query}`,
       type: "artist",
-      limit: 10,
+      limit: 20,
       offset: 0
     }
     const response = await axios.get(process.env.spotifyurl + "search", { headers, params });
@@ -58,6 +58,32 @@ async function getTopArtistTrack(query, headers) {
   try {
     const response = await axios.get(process.env.spotifyurl + `artists/${query}/top-tracks`, { headers });
     return response.data;
+  } catch (error) {
+    console.log(error);
+    throw new Error(error);
+  }
+}
+async function getSpotifyArtistByGenre(query) {
+  try {
+    console.log(query);
+    const token = await getToken();
+    const response = await searchSpotifyArtist(query, createHeader(token));
+    const formatedResponse = formatSearchSpotify(response.artists.items);
+    const filteredArtists = formatedResponse.artists.filter((artist) => {
+      return artist.genres.some((tag) => query.toLowerCase() == tag.toLowerCase());
+    })
+    const result = await Promise.all(filteredArtists.map(async (artist) => {
+      const topTrack = await getTopArtistTrack(artist.id, createHeader(token));
+      const preview = await getPreview(topTrack?.tracks[getRandomInt(0, topTrack?.tracks.length - 1)]?.id);
+      return {
+        id: artist.id,
+        genres: artist.genres,
+        name: artist.name,
+        images: artist.images,
+        preview
+      }
+    }))
+    return result;
   } catch (error) {
     console.log(error);
     throw new Error(error);
@@ -108,4 +134,4 @@ function createHeader(token) {
     'Authorization': "Bearer " + token,
   };
 }
-export { getToken, getArtist, searchSpotifyArtist, spotifySearchBand };
+export { getToken, getArtist, searchSpotifyArtist, spotifySearchBand, getSpotifyArtistByGenre };
